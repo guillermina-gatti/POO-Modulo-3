@@ -1,12 +1,13 @@
 import java.util.Objects;
 
-public class Animal {
+public abstract class Animal implements Comparable<Animal>{
     private String nombre;
     private int edad;
     private int codigo;
     private double peso;
     private String raza;
     protected String comida;
+    //Solo pueden utilizarlo sus clases hijas
 
     public Animal(String nombre, int edad, int codigo, double peso, String raza, String comida) {
         this.nombre = nombre;
@@ -17,24 +18,31 @@ public class Animal {
         this.comida = comida;
     }
 
-    public String getNombre() {
-        return nombre;
+    public Animal(String nombre, int edad, int codigo, double peso, String comida) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.codigo = codigo;
+        this.peso = peso;
+        this.comida = comida;
+        this.raza = "Salvaje"; // VALOR PARA SERPIENTES Y JABALIES
     }
 
     public void comer() {
         System.out.println("Comiendo..");
     }
 
-    public void comer(String comidaBalanceada) {
-        System.out.println("Comiendo: "+comidaBalanceada);
-    }
+    public abstract void comer(String comidaBalanceada);
 
     public final void dormir() {
         System.out.println("Zzzzz...");
     }
 
-    public String sonidoCaracteristico(){
-        return"Todos los animales tienen un sonido caracteristico";
+    public abstract void sonidoCaracteristico();
+
+    //NUEVO
+    @Override
+    public int compareTo(Animal o) {
+        return Integer.valueOf(this.codigo).compareTo(o.codigo);
     }
 
     @Override
@@ -69,5 +77,13 @@ public class Animal {
                 ", comida='" + comida + '\'' +
                 ", hashCode= "+ this.hashCode() +
                 '}';
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getRaza() {
+        return this.raza;
     }
 }

@@ -1,4 +1,4 @@
-public class Gato extends Animal {
+public class Gato extends Animal implements Domesticable {
     private int cantidadDePresas;
 
     public Gato(String nombre, int edad, int codigo, double peso, String raza, String comida, int cantidadDePresas) {
@@ -6,6 +6,13 @@ public class Gato extends Animal {
         this.cantidadDePresas = cantidadDePresas;
     }
 
+    public void cazar(){
+        System.out.println("Gato cazando...");
+    }
+
+    public void ronronear(){
+        System.out.println("¡Prrrr-prrrr-prrrr!");
+    }
 
     @Override
     public void comer() {
@@ -17,22 +24,14 @@ public class Gato extends Animal {
         System.out.println("Comiendo "+alimentoBalanceado);
     }
 
-    public int getCantidadDePresas() {
-        return cantidadDePresas;
-    }
-
-    public void setCantidadDePresas(int cantidadDePresas) {
-        this.cantidadDePresas = cantidadDePresas;
-    }
-
     //    @Override  NO PUEDO SOBRESCRIBIRLO PORQUE LA CLASE PADRE TIENE EL METODO UN FINAL.
 //    public void dormir(){
 //
 //    }
 
     @Override
-    public String sonidoCaracteristico() {
-        return"Miau!";
+    public void sonidoCaracteristico() {
+        System.out.println("Miau!");
     }
 
     @Override
@@ -43,10 +42,23 @@ public class Gato extends Animal {
 
     @Override
     public String toString() {
-        return "Gato{" +
-                super.toString()+
-                "comida='" + comida + '\'' +
+        return "Gato {" +
+                "datosGenerales=" + super.toString() +
                 ", cantidadDePresas=" + cantidadDePresas +
-                '}'+ "\n";
+                '}'+"\n";
     }
+
+    @Override
+    public void domesticar(String comida) {
+        System.out.println("Atacar al humano");
+    }
+
+    public int getCantidadDePresas() {
+        return cantidadDePresas;
+    }
+
+    public void setCantidadDePresas(int cantidadDePresas) {
+        this.cantidadDePresas = cantidadDePresas;
+    }
+
 }

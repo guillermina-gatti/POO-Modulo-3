@@ -1,17 +1,9 @@
-public class Caballo extends Animal{
+public class Caballo extends Animal implements Domesticable{
     private String color;
 
     public Caballo(String nombre, int edad, int codigo, double peso, String raza, String comida, String color) {
         super(nombre, edad, codigo, peso, raza, comida);
         this.color = color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-    }
-
-    public String getColor() {
-        return color;
     }
 
     public void cabalgar(){
@@ -24,16 +16,28 @@ public class Caballo extends Animal{
     }
 
     @Override
-    public String sonidoCaracteristico(){
-        return"Iiiiihhh!";
+    public void sonidoCaracteristico(){
+        System.out.println("Iiiiihhh!");
+    }
+
+    @Override
+    public void domesticar(String comida) {
+        System.out.println("Atacar al humano - caballo");
     }
 
     @Override
     public String toString() {
-        return "Caballo{" +
-                super.toString()+
-                "color='" + color + '\'' +
-                ", comida='" + comida + '\'' +
-                '}'+ "\n";
+        return "Caballo {" +
+                "datosGenerales=" + super.toString() +
+                ", color='" + color + '\'' +
+                '}'+"\n";
     }
+    public void setColorPelaje(String color) {
+        this.color = color;
+    }
+
+    public String getColorPelaje() {
+        return color;
+    }
+
 }

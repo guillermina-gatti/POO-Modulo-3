@@ -1,15 +1,15 @@
-public class Perro extends Animal {
+public class Perro extends Animal implements Domesticable{
     private int numeroCucha;
-    private String juguete;
+    private String jugueteFavorito;
 
-    public Perro(String nombre, int edad, int codigo, double peso, String raza, String comida, int numeroCucha, String juguete) {
+    public Perro(String nombre, int edad, int codigo, double peso, String raza, String comida, int numeroCucha, String jugueteFavorito) {
         super(nombre, edad, codigo, peso, raza, comida);
         this.numeroCucha = numeroCucha;
-        this.juguete = juguete;
+        this.jugueteFavorito = jugueteFavorito;
     }
 
-    public int getNumeroCucha() {
-        return numeroCucha;
+    public void pastorean(){
+        System.out.println("El perro esta pastoreando");
     }
 
     @Override
@@ -18,33 +18,35 @@ public class Perro extends Animal {
     }
 
     @Override
-    public String sonidoCaracteristico(){
-        return"Woof, woof";
-    }
-
-    public void pastorean(){
-        System.out.println("El perro esta pastoreando");
+    public void sonidoCaracteristico(){
+        System.out.println("Woof, woof");
     }
 
     @Override
     public boolean equals(Object o) {
-        if(!(super.equals(o))) return false;
-        else {
-            if(this.getClass() != o.getClass()){
-                return false;
-            }
-            Perro perroIngresado= (Perro) o;
-            return this.numeroCucha == perroIngresado.numeroCucha;
-        }
+        if (!(o instanceof Perro)) return false;
+        return super.equals(o) && this.numeroCucha == ((Perro) o).numeroCucha;
     }
 
     @Override
     public String toString() {
-        return "Perro{" +
-                super.toString()+
-                "comida='" + comida + '\'' +
-                ", juguete='" + juguete + '\'' +
+        return "Perro {" +
+                "datosGenerales=" + super.toString() +
+                ", juguete='" + jugueteFavorito + '\'' +
                 ", numeroCucha=" + numeroCucha +
-                '}'+ "\n";
+                '}'+"\n";
+    }
+
+    public int getNumeroCucha() {
+        return numeroCucha;
+    }
+
+    public String obtenerJugueteFavorito() {
+        return "El juguete favorito de " + getNombre() + " es: " + this.jugueteFavorito;
+    }
+
+    @Override
+    public void domesticar(String comida) {
+        System.out.println("Domesticando al perro");
     }
 }
