@@ -47,4 +47,12 @@ public class Duenio {
             }
         }
     }
+
+    public int getDni() {
+        return dni;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
 }

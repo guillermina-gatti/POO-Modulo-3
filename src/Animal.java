@@ -86,4 +86,8 @@ public abstract class Animal implements Comparable<Animal>{
     public String getRaza() {
         return this.raza;
     }
+
+    public int getEdad() {
+        return edad;
+    }
 }
